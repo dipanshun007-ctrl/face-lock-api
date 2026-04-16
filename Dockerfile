@@ -23,10 +23,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # 6. Copy the rest of your app's code into the container
 COPY . .
 
-# 7. Expose the port Flask runs on
-EXPOSE 5000
+# 7. Expose the port Hugging Face requires
+EXPOSE 7860
 
-# 8. Command to run your application using Gunicorn (a production server)
-# First, install gunicorn
+# 8. Command to run your application using Gunicorn on port 7860
 RUN pip install gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:7860", "app:app"]
